@@ -1,10 +1,11 @@
-[gd_scene load_steps=20 format=4 uid="uid://j211b0s03rke"]
+[gd_scene load_steps=22 format=4 uid="uid://j211b0s03rke"]
 
 [ext_resource type="Texture2D" uid="uid://bfme6kjruasun" path="res://assets/images/Background/Green.png" id="1_dd0lh"]
 [ext_resource type="Texture2D" uid="uid://dhaqlg760hbdg" path="res://assets/images/Tilemap/Terrain (16x16).png" id="1_olmbx"]
 [ext_resource type="PackedScene" uid="uid://dhc5hhgu2tf0m" path="res://scenes/player.tscn" id="2_4tcl0"]
 [ext_resource type="PackedScene" uid="uid://cfira3j1dom0k" path="res://scenes/apple.tscn" id="5_dywbp"]
 [ext_resource type="Texture2D" uid="uid://d106renybhqlw" path="res://assets/images/Tilemap/Checkpoint (Flag Idle)(64x64).png" id="6_1seuy"]
+[ext_resource type="PackedScene" uid="uid://cparroiq5gtol" path="res://scenes/moving_platform_2.tscn" id="6_2r1tl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ypoqj"]
 texture = ExtResource("1_olmbx")
@@ -382,6 +383,12 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1seuy"]
 size = Vector2(30, 48)
 
+[sub_resource type="Curve2D" id="Curve2D_1seuy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 138.66667, 0, 0, 0, 0, 0, 258, 0, 0, 0, 0, 0, 176, -32.66667)
+}
+point_count = 3
+
 [node name="LevelRoot" type="Node2D"]
 scale = Vector2(3, 3)
 
@@ -425,3 +432,8 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
 position = Vector2(5, -11.666668)
 shape = SubResource("RectangleShape2D_1seuy")
+
+[node name="moving_platform2" parent="." instance=ExtResource("6_2r1tl")]
+position = Vector2(-70.66667, 152.66667)
+curve = SubResource("Curve2D_1seuy")
+loop = false

@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3 uid="uid://cparroiq5gtol"]
+
+[ext_resource type="Texture2D" uid="uid://dhaqlg760hbdg" path="res://assets/images/Tilemap/Terrain (16x16).png" id="1_ldemx"]
+[ext_resource type="Script" uid="uid://dn2831ag5awxl" path="res://scripts/moving_platform_2.gd" id="1_maigs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22448"]
+size = Vector2(46, 14)
+
+[sub_resource type="Animation" id="Animation_maigs"]
+resource_name = "new_animation"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(-1.56, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_22448"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rjvib"]
+_data = {
+&"RESET": SubResource("Animation_22448"),
+&"move": SubResource("Animation_maigs")
+}
+
+[node name="moving_platform2" type="Path2D"]
+script = ExtResource("1_maigs")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+position = Vector2(136.58017, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_22448")
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D"]
+texture_filter = 1
+texture = ExtResource("1_ldemx")
+region_enabled = true
+region_rect = Rect2(193, 129, 46, 14)
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+position = Vector2(136.58017, 0)
+progress = 136.57906
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D"]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rjvib")
+}
+autoplay = "move"
